@@ -1,0 +1,45 @@
+{
+    "pythonVersion": "3.14",
+
+    "include": ["turing_machine", "turing", "examples", "tests"],
+    "exclude": ["**/__pycache__", ".venv", "build", "dist"],
+
+    "typeCheckingMode": "standard",
+
+    "reportUndefinedVariable": "warning",
+    "reportMissingTypeStubs": "none",
+    "reportUnknownMemberType": "none",
+    "reportUnknownArgumentType": "warning",
+    "reportUnknownVariableType": "none",
+
+    "reportPrivateUsage": "error",
+    "reportIncompatibleMethodOverride": "error",
+    "reportIncompatibleVariableOverride": "error",
+
+    "reportUnnecessaryTypeIgnoreComment": "warning",
+    "reportUnusedImport": "error",
+    "reportUnusedVariable": "warning",
+    "reportUnusedClass": "warning",
+    "reportUnusedFunction": "warning",
+
+    "reportOptionalMemberAccess": "error",
+    "reportOptionalSubscript": "error",
+    "reportOptionalCall": "error",
+    "reportOptionalIterable": "error",
+    "reportOptionalContextManager": "error",
+
+    "reportConstantRedefinition": "error",
+    "reportDuplicateImport": "error",
+    "reportInconsistentConstructor": "error",
+    "reportUninitializedInstanceVariable": "warning",
+
+    "reportImportCycles": "warning",
+    "reportPropertyTypeMismatch": "error",
+
+    "reportUnnecessaryIsInstance": "warning",
+    "reportUntypedFunctionDecorator": "warning",
+    "reportUntypedClassDecorator": "warning",
+
+    "reportDeprecated": "warning",
+    "deprecateTypingAliases": true
+}

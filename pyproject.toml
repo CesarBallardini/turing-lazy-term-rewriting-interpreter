@@ -1,0 +1,36 @@
+[project]
+name = "turing_machine"
+version = "0.1.0"
+description = "An interpreter for Alan Turing's 1936 m-configuration / m-function notation."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+turing = "turing.cli:main"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.10",
+    "pyright>=1.1.390",
+    "pyrefly>=0.16",
+    "pytest>=8",
+    "pytest-bdd>=8",
+    "import-linter>=2.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = ["turing_machine", "turing"]
+module-root = ""
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["build: builds the wheel and installs it in an isolated venv (slow)"]
+
+# ruff / pyright / pyrefly / import-linter are configured in their own files
+# (ruff.toml, pyrightconfig.json, pyrefly.toml, .importlinter).

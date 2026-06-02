@@ -1,0 +1,112 @@
+exclude = [
+    ".bzr",
+    ".direnv",
+    ".eggs",
+    ".git",
+    ".git-rewrite",
+    ".hg",
+    ".ipynb_checkpoints",
+    ".mypy_cache",
+    ".nox",
+    ".pytest_cache",
+    ".pytype",
+    ".ruff_cache",
+    ".svn",
+    ".tox",
+    ".venv",
+    ".vscode",
+    "__pypackages__",
+    "_build",
+    "build",
+    "dist",
+    "node_modules",
+    "site-packages",
+    "venv",
+]
+indent-width = 4
+line-length = 119
+output-format = "grouped"
+show-fixes = true
+src = ["turing_machine", "turing", "examples", "tests"]
+target-version = "py314"
+
+[format]
+docstring-code-format = false
+indent-style = "space"
+line-ending = "lf"
+preview = false # false fixes the bug that converted nested double quotes to single quotes
+quote-style = "single"
+skip-magic-trailing-comma = true
+
+[lint]
+dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+fixable = ["ALL"]
+
+extend-select = [
+    "B",
+    "BLE",
+    "C4",
+    "ERA",
+    "I",
+    "ICN",
+    "INP",
+    "ISC",
+    "N",
+    "PGH",
+    "PIE",
+    "Q",
+    "RET",
+    "RSE",
+    "RUF",
+    "S",
+    "SIM",
+    "T20",
+    "TID",
+    "UP",
+    "YTT",
+]
+
+ignore = [
+    "ISC001",
+    "D1",   # missing docstring
+    "D202", # no-blank-line-after-function
+    "N818", # exceptions need not end in "Error" (Stuck reads better)
+    "S101", # assert used (fine in tests + invariant checks)
+    # Turing's notation IS Greek + Fraktur on purpose, so don't police homoglyphs:
+    "RUF001", # ambiguous unicode char in a string  (e.g. α, ℭ, 𝔣)
+    "RUF002", # ambiguous unicode char in a docstring
+    "RUF003", # ambiguous unicode char in a comment
+]
+
+select = [
+    "D",
+    "E4", "E7", "E9",
+    "F",
+    "I001",
+    "W",
+]
+
+[lint.flake8-quotes]
+avoid-escape = false
+docstring-quotes = "double"
+inline-quotes = "single"
+multiline-quotes = "double"
+
+[lint.isort]
+case-sensitive = false
+combine-as-imports = true
+known-first-party = ["turing_machine"]
+lines-after-imports = 2
+split-on-trailing-comma = false
+
+[lint.per-file-ignores]
+"!turing_machine/**.py" = ["D"]
+"turing/**.py" = ["T20"]
+"tests/**.py" = ["INP001"]
+"examples/**.py" = ["T20"]
+
+[lint.pydocstyle]
+convention = "google"
+
+[lint.pyupgrade]
+keep-runtime-typing = true

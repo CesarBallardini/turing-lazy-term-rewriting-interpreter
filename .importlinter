@@ -1,0 +1,26 @@
+# Import Linter contracts for turing_machine (clean-architecture dependency rule).
+[importlinter]
+root_packages =
+    turing_machine
+    examples
+
+[importlinter:contract:layers]
+name = turing_machine layered architecture
+type = layers
+layers =
+    turing_machine.encode
+    turing_machine.expand
+    turing_machine.machine
+    turing_machine.table | turing_machine.tape
+    turing_machine.terms | turing_machine.ports
+    turing_machine.symbols
+
+[importlinter:contract:stdlib-stays-below-the-engine]
+name = stdlib stays at the table layer (never imports the engine)
+type = forbidden
+source_modules =
+    turing_machine.stdlib
+forbidden_modules =
+    turing_machine.machine
+    turing_machine.expand
+    turing_machine.encode

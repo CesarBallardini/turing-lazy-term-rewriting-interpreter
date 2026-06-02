@@ -1,0 +1,27 @@
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Build artifacts
+/dist/
+/build/
+*.egg-info/
+
+# uv / virtualenv
+.venv/
+venv/
+
+# Tooling caches
+.ruff_cache/
+.pytest_cache/
+.import_linter_cache/
+.mypy_cache/
+.pyre/
+.pytype/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
