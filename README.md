@@ -102,3 +102,9 @@ print(dn(M, START))   # 31332531173113353111731113322531111731111335317
 
 See `examples/` for the runnable machines and [`build-this.md`](build-this.md) to build the
 wheel.
+
+## License
+
+MIT — see [`LICENSE`](LICENSE).
+
+Much of the code was written in collaboration with Claude, by Anthropic, but the design is mine.
